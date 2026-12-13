@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="title desc">
   <title id="title">How half-fixed finds a gap</title>
-  <desc id="desc">Commit 9447c71 fixed the DeepSeek and OpenRouter tool maps in prism-php/prism. Groq, Mistral, xAI and Z still had the old code, so half-fixed reports finding hf-5505660: fixed in 2 of 10, still old in 4. That gap is fixed in prism-php/prism#1038.</desc>
+  <desc id="desc">Commit 9447c71 fixed the DeepSeek and OpenRouter tool maps in prism-php/prism. Groq, Mistral, xAI and Z still had the old code, so half-fixed reports finding hf-5505660: fixed in 2 of 10, still old in 4. Prism has since fixed that gap in prism-php/prism#1040.</desc>
   <text x="135" y="30" text-anchor="middle" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif' font-size="12" font-weight="600" letter-spacing="1.5" fill="#59636e">THE FIX</text>
   <text x="435" y="30" text-anchor="middle" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif' font-size="12" font-weight="600" letter-spacing="1.5" fill="#59636e">ITS SIBLINGS</text>
   <text x="745" y="30" text-anchor="middle" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif' font-size="12" font-weight="600" letter-spacing="1.5" fill="#59636e">THE FINDING</text>
@@ -26,5 +26,5 @@
   <text x="842" y="160" text-anchor="end" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace' font-size="12" font-weight="700" fill="#1f2328">high</text>
   <text x="648" y="186" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace' font-size="12" fill="#1a7f37">fixed in 2 of 10</text>
   <text x="648" y="206" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace' font-size="12" fill="#bc4c00">still old in 4</text>
-  <text x="648" y="232" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif' font-size="12" fill="#59636e">Fixed in prism-php/prism#1038</text>
+  <text x="648" y="232" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif' font-size="12" fill="#59636e">Fixed in prism-php/prism#1040</text>
 </svg>

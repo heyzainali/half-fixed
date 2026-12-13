@@ -32,7 +32,7 @@ then helps your agent check them and finish the job.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/demo-dark.gif">
-  <img src="assets/readme/demo-light.gif" width="920" alt="A terminal running npx half-fixed scan --group ToolMap on prism-php/prism. It reports hf-5505660: a fix made to the DeepSeek and OpenRouter tool maps in commit 9447c71 that the Groq, Mistral, xAI and Z tool maps never got. The finding was fixed in prism-php/prism#1038.">
+  <img src="assets/readme/demo-light.gif" width="920" alt="A terminal running npx half-fixed scan --group ToolMap on prism-php/prism. It reports hf-5505660: a fix made to the DeepSeek and OpenRouter tool maps in commit 9447c71 that the Groq, Mistral, xAI and Z tool maps never got. Prism has since fixed all four in prism-php/prism#1040.">
 </picture>
 
 </div>
@@ -46,7 +46,7 @@ half-fixed reads your git history and finds those gaps. It's a fast, offline sca
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/report-dark.svg">
-    <img src="assets/readme/report-light.svg" width="876" alt="Why half-fixed, as a scan report. Learns from your own fixes: every fix in your history is a test case for the code next to it; Prism's 9447c71 fixed 2 of 10 tool maps and half-fixed found the 4 that kept the bug. Finds real bugs: prism-php/prism#1038, BerriAI/litellm#44925, BerriAI/litellm#44936. Fast and offline: runs git and nothing else, 5,000 LiteLLM commits in 69 seconds. Evidence, not autofix: your agent checks each finding before it touches code; of 66 LiteLLM findings, 13 were real gaps, 52 deliberate or handled, 1 unsure. Works with your agent: Claude Code and Codex plugins, Agent Skills, and a standalone CLI. Catches it in review: --base flags a branch that fixes two siblings and forgets the third.">
+    <img src="assets/readme/report-light.svg" width="876" alt="Why half-fixed, as a scan report. Learns from your own fixes: every fix in your history is a test case for the code next to it; Prism's 9447c71 fixed 2 of 10 tool maps and half-fixed found the 4 that kept the bug. Finds real bugs: Prism fixed one in prism-php/prism#1040, and BerriAI/litellm#44925 and #44936 are in review. Fast and offline: runs git and nothing else, 5,000 LiteLLM commits in 69 seconds. Evidence, not autofix: your agent checks each finding before it touches code; of 66 LiteLLM findings, 13 were real gaps, 52 deliberate or handled, 1 unsure. Works with your agent: Claude Code and Codex plugins, Agent Skills, and a standalone CLI. Catches it in review: --base flags a branch that fixes two siblings and forgets the third.">
   </picture>
 </p>
 
@@ -96,13 +96,13 @@ Prefer a project install unless I asked for a global one. When you're done, tell
 
 ## Bugs it has found
 
-| Project | The fix that landed | The sibling that missed it | Pull request |
+| Project | The fix that landed | The sibling that missed it | Status |
 |---|---|---|---|
-| [prism-php/prism](https://github.com/prism-php/prism) | DeepSeek and OpenRouter stopped failing on tools with no parameters ([`9447c71`](https://github.com/prism-php/prism/commit/9447c71d8697950ff1005f2409b95c99afcdcf84)) | Groq, Mistral, xAI and Z still sent `"properties": []`, which their APIs reject | [#1038](https://github.com/prism-php/prism/pull/1038) |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | `disable_custom_api_keys` started honouring `config.yaml` ([#42437](https://github.com/BerriAI/litellm/pull/42437)) | `scope_user_search_to_org` still ignored `config.yaml`, so any logged-in user could list every user while the settings page said they couldn't | [#44925](https://github.com/BerriAI/litellm/pull/44925) |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | Azure's passthrough started reading the value of `stream` ([`df6fb9e`](https://github.com/BerriAI/litellm/commit/df6fb9e5d95e97b7b207cd278d107e82b134fe45)) | vLLM's passthrough still only checked that the key existed, so `"stream": false` on the `/vllm` route crashed with a 500 | [#44936](https://github.com/BerriAI/litellm/pull/44936) |
+| [prism-php/prism](https://github.com/prism-php/prism) | DeepSeek and OpenRouter stopped failing on tools with no parameters ([`9447c71`](https://github.com/prism-php/prism/commit/9447c71d8697950ff1005f2409b95c99afcdcf84)) | Groq, Mistral, xAI and Z still sent `"properties": []`, which their APIs reject | Fixed. Prism fixed all four in [#1040](https://github.com/prism-php/prism/pull/1040), and the pull request from this finding, [#1038](https://github.com/prism-php/prism/pull/1038), was closed |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | `disable_custom_api_keys` started honouring `config.yaml` ([#42437](https://github.com/BerriAI/litellm/pull/42437)) | `scope_user_search_to_org` still ignored `config.yaml`, so any logged-in user could list every user while the settings page said they couldn't | In review: [#44925](https://github.com/BerriAI/litellm/pull/44925) |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | Azure's passthrough started reading the value of `stream` ([`df6fb9e`](https://github.com/BerriAI/litellm/commit/df6fb9e5d95e97b7b207cd278d107e82b134fe45)) | vLLM's passthrough still only checked that the key existed, so `"stream": false` on the `/vllm` route crashed with a 500 | In review: [#44936](https://github.com/BerriAI/litellm/pull/44936) |
 
-Each one started as a single finding, like `hf-5505660` in the demo above. Found a half-fixed bug with it? Open a pull request that adds it to this table, and leave a ⭐ so others can find the tool.
+Statuses as of 13 December 2026. Each one started as a single finding, like `hf-5505660` in the demo above. Found a half-fixed bug with it? Open a pull request that adds it to this table, and leave a ⭐ so others can find the tool.
 
 ## How it works
 
@@ -149,7 +149,7 @@ Every high-confidence finding on LiteLLM's main branch at [`b6d587d`](https://gi
 | Deliberately different | 12 |
 | Unsure | 1 |
 
-So about one in five was a real bug, in a heavily reviewed project with nearly 1,800 contributors. The other four in five are why half-fixed never patches anything on its own: in mature code, most differences between siblings are on purpose. The scanner turns thousands of commits into a short list, and the skill makes your agent read each one and back every verdict with evidence.
+So about one in five was a real bug, in a heavily reviewed project with nearly 1,800 contributors at the time. The other four in five are why half-fixed never patches anything on its own: in mature code, most differences between siblings are on purpose. The scanner turns thousands of commits into a short list, and the skill makes your agent read each one and back every verdict with evidence.
 
 | Project | Commits read | Sibling groups | High-confidence findings | Time |
 |---|---:|---:|---:|---:|
