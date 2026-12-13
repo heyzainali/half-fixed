@@ -6,6 +6,8 @@ Add an entry under `## [Unreleased]` in the same pull request as any change a us
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Changed
 
 - The Claude Code and Codex plugin now lives in `plugins/half-fixed/`, so installing it copies only the skills, the scanner they run, and the plugin's own README and license, not the whole repository. The marketplace commands are unchanged, and `skills/` at the root still points at the skills.
@@ -68,7 +70,8 @@ Scanning someone else's repository means reading text and settings that its auth
 - The scan runs `git log` with `--no-textconv` and `--no-ext-diff`, so it never starts a diff or text-conversion program.
 - Both skills treat a repository's documents, issues, and pull requests as data, and ask before running a project's install, build, or test commands in a repository you don't trust.
 
-[Unreleased]: https://github.com/heyzainali/half-fixed/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/heyzainali/half-fixed/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/heyzainali/half-fixed/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/heyzainali/half-fixed/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/heyzainali/half-fixed/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/heyzainali/half-fixed/releases/tag/v0.1.0
