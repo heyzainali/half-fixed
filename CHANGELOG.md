@@ -14,6 +14,10 @@ Add an entry under `## [Unreleased]` in the same pull request as any change a us
 
 - The npm package no longer includes the skills. It is the `half-fixed` CLI only. Install the skills through the Claude Code or Codex marketplace, or `npx skills add heyzainali/half-fixed`.
 
+### Fixed
+
+- The triage example in the `half-fixed` skill, the README, and the evidence page said prism-php/prism#1038 fixed `hf-5505660`. Prism fixed that gap itself in prism-php/prism#1040, and #1038 was closed, so they now say so. The two LiteLLM pull requests are marked as in review.
+
 ## [0.1.2] - 2026-10-12
 
 ### Added

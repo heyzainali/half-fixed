@@ -1,5 +1,5 @@
 # half-fixed demo (light theme): scan prism-php/prism for hf-5505660
-# Records the published CLI running against prism-php/prism@5d6cc65, the revision before prism-php/prism#1038.
+# Records the published CLI running against prism-php/prism@5d6cc65, the last revision before prism-php/prism#1040 fixed the finding.
 # Requires: VHS (brew install vhs), Node 18+, git
 # Usage: vhs demo-light.tape (from assets/readme)
 
@@ -38,7 +38,7 @@ Enter
 
 Sleep 3s
 
-Type "# hf-5505660: Groq, Mistral, xAI and Z still had the bug, fixed in prism-php/prism#1038"
+Type "# hf-5505660: Groq, Mistral, xAI and Z had the bug, since fixed in prism-php/prism#1040"
 Sleep 300ms
 Enter
 

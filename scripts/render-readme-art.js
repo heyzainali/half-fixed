@@ -2,7 +2,7 @@
 // Renders the README hero, the stats strip, the "why" report, and the "How it works" diagram in light and dark
 // variants under assets/readme/. The README picks one with <picture> and
 // prefers-color-scheme. Both depict the real prism-php/prism finding that
-// became prism-php/prism#1038.
+// Prism fixed in prism-php/prism#1040.
 //
 // It also writes social-preview.svg, the card for Settings > General > Social
 // preview. GitHub wants a PNG, so convert it at 1280x640 after a change:
@@ -107,7 +107,7 @@ export const REASONS = [
   {
     title: "finds real bugs",
     why: "its findings became pull requests in two well-known projects",
-    proof: ["proof", "prism-php/prism#1038, BerriAI/litellm#44925, BerriAI/litellm#44936"]
+    proof: ["proof", "prism-php/prism#1040 (fixed), BerriAI/litellm#44925 and #44936 (in review)"]
   },
   {
     title: "fast and offline",
@@ -263,7 +263,7 @@ function diagram(t) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
   <title id="title">How half-fixed finds a gap</title>
-  <desc id="desc">Commit 9447c71 fixed the DeepSeek and OpenRouter tool maps in prism-php/prism. Groq, Mistral, xAI and Z still had the old code, so half-fixed reports finding hf-5505660: fixed in 2 of 10, still old in 4. That gap is fixed in prism-php/prism#1038.</desc>
+  <desc id="desc">Commit 9447c71 fixed the DeepSeek and OpenRouter tool maps in prism-php/prism. Groq, Mistral, xAI and Z still had the old code, so half-fixed reports finding hf-5505660: fixed in 2 of 10, still old in 4. Prism has since fixed that gap in prism-php/prism#1040.</desc>
   ${label(fix.x + fix.w / 2, "THE FIX")}
   ${label(rowX + rowW / 2, "ITS SIBLINGS")}
   ${label(finding.x + finding.w / 2, "THE FINDING")}
@@ -279,7 +279,7 @@ function diagram(t) {
   <text x="${finding.x + finding.w - 18}" y="${finding.y + 32}" text-anchor="end" font-family='${MONO}' font-size="12" font-weight="700" fill="${t.fg}">high</text>
   <text x="${finding.x + 18}" y="${finding.y + 58}" font-family='${MONO}' font-size="12" fill="${t.fixed}">fixed in 2 of 10</text>
   <text x="${finding.x + 18}" y="${finding.y + 78}" font-family='${MONO}' font-size="12" fill="${t.old}">still old in 4</text>
-  <text x="${finding.x + 18}" y="${finding.y + 104}" font-family='${SANS}' font-size="12" fill="${t.muted}">Fixed in prism-php/prism#1038</text>
+  <text x="${finding.x + 18}" y="${finding.y + 104}" font-family='${SANS}' font-size="12" fill="${t.muted}">Fixed in prism-php/prism#1040</text>
 </svg>
 `;
 }

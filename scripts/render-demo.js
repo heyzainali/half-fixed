@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Renders assets/readme/demo.svg, the animated terminal at the top of the README.
-// It runs the real CLI against prism-php/prism at the commit before
-// prism-php/prism#1038, so the output in the demo is genuine and repeatable:
+// It runs the real CLI against prism-php/prism at the last commit before
+// prism-php/prism#1040 fixed the finding, so the output in the demo is genuine
+// and repeatable:
 //
 //   git clone https://github.com/prism-php/prism.git /tmp/prism
 //   git -C /tmp/prism checkout 5d6cc65b80b19cf3f22744703ac0c727b68cdca8
@@ -16,7 +17,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const OUT = path.join(repoRoot, "assets", "readme", "demo.svg");
 const PRISM_REV = "5d6cc65b80b19cf3f22744703ac0c727b68cdca8";
 const ARGS = ["scan", "--group", "ToolMap"];
-const COMMENT = "# Groq, Mistral, xAI and Z still had the bug: fixed in prism-php/prism#1038";
+const COMMENT = "# Groq, Mistral, xAI and Z had the bug: since fixed in prism-php/prism#1040";
 
 const COLS = 100;
 const FONT = 14;

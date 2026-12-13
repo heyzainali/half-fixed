@@ -38,7 +38,7 @@ Prefer `unsure` over a confident guess. A wrong `gap` turns into a PR that waste
 
 ## Examples from Prism (prism-php/prism)
 
-- **gap:** `hf-5505660`. The commit "Fix exceptions during tool conversion without parameters" changed DeepSeek and OpenRouter. Groq, Mistral, xAI and Z still sent `"properties": []` for a parameterless tool, and those APIs require an object. One PR covers all four: prism-php/prism#1038.
+- **gap:** `hf-5505660`. The commit "Fix exceptions during tool conversion without parameters" changed DeepSeek and OpenRouter. Groq, Mistral, xAI and Z still sent `"properties": []` for a parameterless tool, and those APIs require an object. Prism fixed all four in prism-php/prism#1040.
 - **intentional:** `hf-ca17de4`. A later OpenRouter fix always sends `parameters` because gpt-5 through OpenRouter rejected tools without them. The scanner flags DeepSeek, which still omits `parameters` for parameterless tools. But omitting them was DeepSeek's own fix (commit `9447c71`, "Fix exceptions during tool conversion without parameters"), so the difference is deliberate, and an exemption citing that commit is the right answer. If you can show DeepSeek now fails the other way, it becomes a `gap`.
 - **intentional:** Anthropic's handler defaults `max_tokens` to 64000 because Anthropic's API requires the field. Other providers treat it as optional, so the missing default isn't a bug there.
 
